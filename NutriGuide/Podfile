@@ -1,0 +1,18 @@
+# Uncomment the next line to define a global platform for your project
+platform :ios, '15.0'
+
+target 'NutriGuide' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for NutriGuide
+  pod 'Moya'
+  pod 'Anchorage'
+  pod 'lottie-ios'
+  pod 'Swinject'
+  pod 'SwiftyBeaver'
+  pod 'Kingfisher'
+  pod 'SkeletonView'
+  pod 'SwiftDate'
+
+end
