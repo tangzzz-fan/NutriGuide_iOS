@@ -11,7 +11,7 @@ import Combine
 struct LoginView: View {
     @StateObject private var viewModel: LoginViewModel
     private let coordinator: AuthCoordinator?
-    
+        
     init(coordinator: AuthCoordinator?) {
         self.coordinator = coordinator
         self._viewModel = StateObject(wrappedValue: LoginViewModel(

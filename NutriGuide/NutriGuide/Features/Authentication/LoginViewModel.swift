@@ -29,7 +29,7 @@ enum LoginMethod: String, CaseIterable {
 final class LoginViewModel: ObservableObject, StandardViewModel {
     typealias Input = Void
     typealias Output = Void
-    
+     
     // MARK: - Published Properties
     
     @Published var identifier = ""
