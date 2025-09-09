@@ -18,12 +18,35 @@ protocol AuthViewModelProtocol: ViewModelProtocol {
     func logout()
 }
 
-/// 主页ViewModel协议
+/// 主界面ViewModel协议
 protocol MainViewModelProtocol: ViewModelProtocol {
     var todayRecommendations: [Recipe] { get }
     var nutritionProgress: NutritionProgress { get }
     func loadTodayData()
     func refreshRecommendations()
+}
+
+/// 主页ViewModel协议
+protocol HomeViewModelProtocol: ViewModelProtocol {
+    var greetingText: String { get }
+    var currentDateText: String { get }
+    var healthTips: [HealthTip] { get }
+    func loadData()
+    func refreshData()
+}
+
+/// 启动页ViewModel协议
+protocol SplashViewModelProtocol: ViewModelProtocol {
+    var shouldNavigateToMain: Bool { get }
+    func startInitialization()
+}
+
+/// 用户资料ViewModel协议
+protocol ProfileViewModelProtocol: ViewModelProtocol {
+    var userProfile: UserProfile? { get }
+    func loadUserProfile()
+    func updateUserProfile(_ profile: UserProfile)
+    func refreshData()
 }
 
 /// 膳食计划ViewModel协议

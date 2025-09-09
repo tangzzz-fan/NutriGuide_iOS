@@ -162,7 +162,7 @@ final class TokenManager: TokenManagerProtocol, TokenProviderProtocol {
         
         isRefreshing = true
         
-        let request = RefreshTokenRequest(refreshToken: currentToken.refreshToken)
+        _ = RefreshTokenRequest(refreshToken: currentToken.refreshToken)
         let apiRequest = APIRequest<AuthToken>(endpoint: .refreshToken(refreshToken: currentToken.refreshToken))
         
         return apiService.execute(apiRequest)

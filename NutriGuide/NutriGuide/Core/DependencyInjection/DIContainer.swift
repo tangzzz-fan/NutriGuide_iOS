@@ -127,6 +127,11 @@ final class DIContainer {
                 nutritionService: resolver.resolve(NutritionServiceProtocol.self)!
             )
         }.inObjectScope(.container)
+        
+        // Onboarding服务
+        container.register(OnboardingServiceProtocol.self) { resolver in
+            OnboardingService(networkService: resolver.resolve(NetworkServiceProtocol.self)!)
+        }.inObjectScope(.container)
     }
     
     /// 注册协调器依赖
@@ -145,7 +150,7 @@ final class DIContainer {
             AuthCoordinator()
         }.inObjectScope(.container)
         
-        container.register(AuthCoordinatorProtocol.self) { resolver in
+        container.register((any AuthCoordinatorProtocol).self) { resolver in
             resolver.resolve(AuthCoordinator.self)!
         }.inObjectScope(.container)
         
@@ -164,14 +169,6 @@ final class DIContainer {
         // 登录ViewModel
         container.register(AuthViewModelProtocol.self) { resolver in
             AuthViewModel(userService: resolver.resolve(UserServiceProtocol.self)!)
-        }
-        
-        // 主页ViewModel
-        container.register(MainViewModelProtocol.self) { resolver in
-            MainViewModel(
-                nutritionService: resolver.resolve(NutritionServiceProtocol.self)!,
-                recommendationService: resolver.resolve(RecommendationServiceProtocol.self)!
-            )
         }
     }
 }

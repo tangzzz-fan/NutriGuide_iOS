@@ -11,6 +11,7 @@ import Foundation
 enum NetworkError: Error {
     case invalidURL
     case noData
+    case invalidResponse
     case decodingError(Error)
     case encodingError(Error)
     case networkError(Error)
@@ -20,6 +21,7 @@ enum NetworkError: Error {
     case notFound
     case timeout
     case connectionLost
+    case networkUnavailable
     case unknown(Error)
     
     var localizedDescription: String {
@@ -28,6 +30,8 @@ enum NetworkError: Error {
             return "无效的URL地址"
         case .noData:
             return "未收到数据"
+        case .invalidResponse:
+            return "无效的响应数据"
         case .decodingError(let error):
             return "数据解析失败: \(error.localizedDescription)"
         case .encodingError(let error):
@@ -48,6 +52,8 @@ enum NetworkError: Error {
             return "网络连接已断开"
         case .unknown(let error):
             return "未知错误: \(error.localizedDescription)"
+        case .networkUnavailable:
+            return "未知错误"
         }
     }
     
@@ -55,9 +61,10 @@ enum NetworkError: Error {
         switch self {
         case .invalidURL: return -1001
         case .noData: return -1002
-        case .decodingError: return -1003
-        case .encodingError: return -1004
-        case .networkError: return -1005
+        case .invalidResponse: return -1003
+        case .decodingError: return -1004
+        case .encodingError: return -1005
+        case .networkError: return -1006
         case .serverError(let code, _): return code
         case .unauthorized: return 401
         case .forbidden: return 403
@@ -65,6 +72,7 @@ enum NetworkError: Error {
         case .timeout: return -1001
         case .connectionLost: return -1009
         case .unknown: return -1
+        case .networkUnavailable: return -1001
         }
     }
     

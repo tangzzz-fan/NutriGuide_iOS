@@ -11,8 +11,8 @@ import Foundation
 
 /// 错误处理协议
 protocol ErrorHandleable {
-    func handleError(_ error: Error)
-    func showErrorMessage(_ message: String)
+    func handleError(_ error: Error) async
+    func showErrorMessage(_ message: String) async
 }
 
 /// 错误状态协议

@@ -45,16 +45,9 @@ final class AppCoordinator: StandardCoordinator, AppCoordinatorProtocol {
     // MARK: - StandardCoordinator Implementation
     
     func start() {
-        // 检查用户状态，决定显示哪个流程
-        if UserDefaults.standard.bool(forKey: "hasCompletedOnboarding") {
-            if isUserLoggedIn() {
-                showMain()
-            } else {
-                showAuth()
-            }
-        } else {
-            showOnboarding()
-        }
+        // 启动逻辑现在由 AppRootView 处理
+        // 这里不再需要手动判断，AppRootView会根据用户状态自动显示正确的界面
+        navigate(to: .splash)
     }
     
     func handleNavigation(to route: AppRoute) {

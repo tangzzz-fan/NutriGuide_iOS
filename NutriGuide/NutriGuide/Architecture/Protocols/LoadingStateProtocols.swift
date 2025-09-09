@@ -12,8 +12,8 @@ import Foundation
 /// 加载状态协议
 protocol LoadingStateManageable {
     var isLoading: Bool { get set }
-    func startLoading()
-    func stopLoading()
+    func startLoading() async
+    func stopLoading() async
 }
 
 /// 刷新协议

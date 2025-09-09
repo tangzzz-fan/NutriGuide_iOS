@@ -79,6 +79,7 @@ extension Font {
     static let appLargeTitle = Font.system(size: 34, weight: .bold, design: .default)
     static let appTitle = Font.system(size: 28, weight: .semibold, design: .default)
     static let appTitle2 = Font.system(size: 22, weight: .semibold, design: .default)
+    static let appTitle3 = Font.system(size: 20, weight: .semibold, design: .default)
     static let appHeadline = Font.system(size: 17, weight: .semibold, design: .default)
     static let appSubheadline = Font.system(size: 15, weight: .medium, design: .default)
     static let appBody = Font.system(size: 17, weight: .regular, design: .default)

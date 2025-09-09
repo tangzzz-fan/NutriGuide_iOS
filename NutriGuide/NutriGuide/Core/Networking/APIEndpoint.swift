@@ -20,6 +20,12 @@ enum APIEndpoint {
     case sendSMS(phone: String, purpose: String)
     case verifySMS(phone: String, code: String, purpose: String)
     
+    // Onboarding相关
+    case getProfileStatus
+    case createOnboardingProfile(CreateUserProfileRequest)
+    case setUserPreferences(CreateUserPreferencesRequest)
+    case getUserPreferences
+    
     // 用户相关
     case updateProfile(UserProfile)
     
@@ -42,7 +48,6 @@ enum APIEndpoint {
     case createUserProfile(profile: UserProfile)
     case updateUserProfile(profile: UserProfile)
     case deleteUserProfile
-    case getUserPreferences
     case createUserPreferences(preferences: [String: Any])
     case updateUserPreferences(preferences: [String: Any])
     
@@ -153,6 +158,11 @@ extension APIEndpoint: TargetType {
         case .sendSMS: return "/auth/sms/send"
         case .verifySMS: return "/auth/sms/verify"
         
+        // Onboarding相关
+        case .getProfileStatus: return "/users/profile/status"
+        case .createOnboardingProfile: return "/users/profile/onboarding"
+        case .setUserPreferences, .getUserPreferences: return "/users/profile/preferences"
+        
         // 用户相关
         case .getAllUsers: return "/users"
         case .getUserById(let id): return "/users/\(id)"
@@ -162,7 +172,6 @@ extension APIEndpoint: TargetType {
         case .createUserProfile: return "/users/profile"
         case .updateUserProfile: return "/users/profile"
         case .deleteUserProfile: return "/users/profile"
-        case .getUserPreferences: return "/users/preferences"
         case .createUserPreferences: return "/users/preferences"
         case .updateUserPreferences: return "/users/preferences"
         
@@ -252,6 +261,7 @@ extension APIEndpoint: TargetType {
              .registerEmail, .registerPhone,
              .refreshToken, .logout,
              .sendSMS, .verifySMS,
+             .createOnboardingProfile,
              .createUserProfile, .createUserPreferences,
              .createFoodLog, .createMealPlan, .createRecipe,
              .createShoppingList, .createOrder,
@@ -261,7 +271,8 @@ extension APIEndpoint: TargetType {
             return .post
         
         // PUT 方法
-        case .updateUser, .updateUserProfile, .updateUserPreferences,
+        case .setUserPreferences,
+             .updateUser, .updateUserProfile, .updateUserPreferences,
              .updateFoodLog, .updateMealPlan, .updateRecipe,
              .updateShoppingList, .updateOrderStatus,
              .updateProfile:
@@ -332,6 +343,16 @@ extension APIEndpoint: TargetType {
             
         case .verifySMS(let phone, let code, let purpose):
             return .requestParameters(parameters: ["phone": phone, "code": code, "purpose": purpose], encoding: JSONEncoding.default)
+        
+        // Onboarding相关
+        case .getProfileStatus, .getUserPreferences:
+            return .requestPlain
+            
+        case .createOnboardingProfile(let request):
+            return .requestJSONEncodable(request)
+            
+        case .setUserPreferences(let request):
+            return .requestJSONEncodable(request)
         
         // 用户相关
         case .getAllUsers(let page, let limit, let sortBy, let order):

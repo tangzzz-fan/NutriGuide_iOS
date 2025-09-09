@@ -6,8 +6,64 @@
 //
 
 import Foundation
+import SwiftUI
 
 // MARK: - 购物相关模型
+
+/// 购物分类枚举
+enum ShoppingCategory: String, CaseIterable, Codable {
+    case vegetables = "vegetables"
+    case fruits = "fruits"
+    case meat = "meat"
+    case dairy = "dairy"
+    case grains = "grains"
+    case spices = "spices"
+    case beverages = "beverages"
+    case snacks = "snacks"
+    case other = "other"
+    
+    var displayName: String {
+        switch self {
+        case .vegetables: return "蔬菜"
+        case .fruits: return "水果"
+        case .meat: return "肉类"
+        case .dairy: return "乳制品"
+        case .grains: return "谷物"
+        case .spices: return "调料"
+        case .beverages: return "饮品"
+        case .snacks: return "零食"
+        case .other: return "其他"
+        }
+    }
+    
+    var icon: String {
+        switch self {
+        case .vegetables: return "leaf.fill"
+        case .fruits: return "apple.logo"
+        case .meat: return "fish.fill"
+        case .dairy: return "drop.fill"
+        case .grains: return "grain.fill"
+        case .spices: return "sparkles"
+        case .beverages: return "cup.and.saucer.fill"
+        case .snacks: return "cookie.fill"
+        case .other: return "bag.fill"
+        }
+    }
+    
+    var color: Color {
+        switch self {
+        case .vegetables: return .green
+        case .fruits: return .orange
+        case .meat: return .red
+        case .dairy: return .blue
+        case .grains: return .brown
+        case .spices: return .purple
+        case .beverages: return .cyan
+        case .snacks: return .yellow
+        case .other: return .gray
+        }
+    }
+}
 
 /// 购物清单模型
 struct ShoppingList: Codable, Identifiable {
@@ -21,11 +77,12 @@ struct ShoppingList: Codable, Identifiable {
 /// 购物项模型
 struct ShoppingItem: Codable, Identifiable {
     let id: String
-    let ingredient: Ingredient
-    let quantity: Double
-    let unit: String
-    let estimatedPrice: Double
-    let isCompleted: Bool
+    let name: String
+    let category: ShoppingCategory
+    let quantity: Int?
+    let note: String?
+    var isCompleted: Bool
+    let createdAt: Date
 }
 
 /// 商品模型
@@ -63,18 +120,38 @@ struct ProductReview: Codable, Identifiable {
 
 /// 购物车模型
 struct Cart: Codable {
-    let items: [CartItem]
-    let totalItems: Int
-    let totalPrice: Double
+    let id: String
+    var items: [CartItem]
+    var total: Double
+    
+    var totalItems: Int {
+        items.reduce(0) { $0 + $1.quantity }
+    }
+    
+    var totalPrice: Double {
+        return total
+    }
+    
     let estimatedDeliveryTime: Date?
+    
+    init(id: String, items: [CartItem], total: Double, estimatedDeliveryTime: Date? = nil) {
+        self.id = id
+        self.items = items
+        self.total = total
+        self.estimatedDeliveryTime = estimatedDeliveryTime
+    }
 }
 
-/// 购物车项模型
+/// 购物车商品模型
 struct CartItem: Codable, Identifiable {
     let id: String
     let product: Product
     let quantity: Int
     let subtotal: Double
+    
+    var price: Double {
+        return product.price
+    }
 }
 
 /// 订单模型

@@ -13,9 +13,9 @@ import SwiftUI
 
 /// 生命周期管理协议
 protocol LifecycleManageable {
-    func onAppear()
-    func onDisappear()
-    func onDestroy()
+    func onAppear() async
+    func onDisappear() async
+    func onDestroy() async
 }
 
 /// 视图状态管理协议

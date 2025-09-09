@@ -19,7 +19,7 @@ protocol ViewModelProtocol: ObservableObject,
     associatedtype Input
     associatedtype Output
     
-    func transform(input: Input) -> Output
+    func transform(input: Input) async -> Output
 }
 
 /// 标准ViewModel协议（简化版）
